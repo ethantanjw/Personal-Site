@@ -1,4 +1,22 @@
-import { BlogPosts } from 'app/components/posts'
+// Work experience data
+const WORK_EXPERIENCE = [
+  {
+    id: 1,
+    title: "Software Engineer",
+    company: "Tech Company",
+    start: "2023",
+    end: "Present",
+  },
+  // Add more work experience entries as needed
+]
+
+// Spotlight component
+const Spotlight = ({ className, size }: { className: string; size: number }) => (
+  <div 
+    className={`absolute inset-0 ${className}`}
+    style={{ filter: `blur(${size}px)` }}
+  />
+)
 
 export default function Page() {
   return (
@@ -7,15 +25,43 @@ export default function Page() {
         My Portfolio
       </h1>
       <p className="mb-4">
-        {`I'm a Vim enthusiast and tab advocate, finding unmatched efficiency in
-        Vim's keystroke commands and tabs' flexibility for personal viewing
-        preferences. This extends to my support for static typing, where its
-        early error detection ensures cleaner code, and my preference for dark
-        mode, which eases long coding sessions by reducing eye strain.`}
+        {`I'm Ethan.`}
       </p>
-      <div className="my-8">
-        <BlogPosts />
-      </div>
+      
+      <section>
+        <h3 className="mb-5 text-lg font-medium">Work Experience</h3>
+        <div className="flex flex-col space-y-2">
+          {WORK_EXPERIENCE.map((job) => (
+            <a
+              className="relative overflow-hidden rounded-2xl bg-zinc-300/30 p-[1px] dark:bg-zinc-600/30"
+              href={job.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              key={job.id}
+            >
+              <Spotlight
+                className="from-zinc-900 via-zinc-800 to-zinc-700 blur-2xl dark:from-zinc-100 dark:via-zinc-200 dark:to-zinc-50"
+                size={64}
+              />
+              <div className="relative h-full w-full rounded-[15px] bg-white p-4 dark:bg-zinc-950">
+                <div className="relative flex w-full flex-row justify-between">
+                  <div>
+                    <h4 className="font-normal dark:text-zinc-100">
+                      {job.title}
+                    </h4>
+                    <p className="text-zinc-500 dark:text-zinc-400">
+                      {job.company}
+                    </p>
+                  </div>
+                  <p className="text-zinc-600 dark:text-zinc-400">
+                    {job.start} - {job.end}
+                  </p>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
     </section>
   )
 }
