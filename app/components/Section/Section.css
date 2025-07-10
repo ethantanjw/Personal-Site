@@ -1,0 +1,58 @@
+.section {
+  padding: 48px 16px 48px 32px;
+  margin-bottom: 60px;
+}
+
+.section-container {
+  max-width: 1200px;
+  margin: 0;
+  margin-left: 0;
+}
+
+/* Responsive breakpoints */
+/* iPad 11" Landscape */
+@media (max-width: 1080px) {
+  .section {
+    padding: 40px 12px 40px 24px;
+  }
+}
+
+/* iPad 13" Portrait */
+@media (max-width: 1008px) {
+  .section {
+    padding: 36px 8px 36px 16px;
+  }
+}
+
+/* iPad 11" Portrait */
+@media (max-width: 873px) {
+  .section {
+    padding: 32px 8px 32px 12px;
+  }
+}
+
+/* iPad Mini Portrait */
+@media (max-width: 747px) {
+  .section {
+    padding: 28px 8px 28px 12px;
+  }
+}
+
+/* iPhone Plus */
+@media (max-width: 666px) {
+  .section {
+    padding: 24px 16px;
+    margin-bottom: 40px;
+  }
+  
+  .section-container {
+    margin: 0 auto;
+  }
+}
+
+/* iPhone */
+@media (max-width: 424px) {
+  .section {
+    padding: 20px 12px;
+  }
+}

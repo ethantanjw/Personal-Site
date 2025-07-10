@@ -1,0 +1,138 @@
+.work-experience {
+  width: 100%;
+}
+
+.work-experience-title {
+  margin-bottom: 32px;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #111827;
+  line-height: 1.2;
+}
+
+.work-experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.work-experience-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: #f4f4f5;
+  padding: 24px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+}
+
+.work-experience-item:hover {
+  background-color: #e4e4e7;
+  transform: translateY(-2px);
+}
+
+.work-experience-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.work-experience-info {
+  flex: 1;
+}
+
+.work-experience-job-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 4px 0;
+  transition: color 0.3s ease;
+}
+
+.work-experience-item:hover .work-experience-job-title {
+  color: #2563eb;
+}
+
+.work-experience-company {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #4b5563;
+  margin: 0;
+}
+
+.work-experience-dates {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #6b7280;
+  margin: 0;
+  align-self: flex-start;
+}
+
+/* Responsive breakpoints */
+/* iPad 11" Landscape */
+@media (max-width: 1080px) {
+  .work-experience-title {
+    font-size: 1.875rem;
+  }
+}
+
+/* iPad 13" Portrait */
+@media (max-width: 1008px) {
+  .work-experience-title {
+    font-size: 1.75rem;
+  }
+  
+  .work-experience-item {
+    padding: 20px;
+  }
+}
+
+/* iPad 11" Portrait */
+@media (max-width: 873px) {
+  .work-experience-content {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .work-experience-dates {
+    text-align: right;
+    align-self: center;
+  }
+}
+
+/* iPad Mini Portrait */
+@media (max-width: 747px) {
+  .work-experience-title {
+    font-size: 1.625rem;
+  }
+}
+
+/* iPhone Plus */
+@media (max-width: 666px) {
+  .work-experience-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .work-experience-dates {
+    text-align: left;
+    align-self: flex-start;
+  }
+}
+
+/* iPhone */
+@media (max-width: 424px) {
+  .work-experience-item {
+    padding: 16px;
+  }
+  
+  .work-experience-title {
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+  }
+}
