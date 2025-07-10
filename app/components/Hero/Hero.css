@@ -4,16 +4,20 @@
     height: 80vh;
     min-height: 522px;
     max-height: 640px;
-    align-items: center;
+    align-items: flex-start;
     margin-bottom: 0;
-    padding: 0 16px 0 32px;
+    padding: 0 32px 0 16px;
     gap: 64px;
+    padding-top: 80px;
 }
 
 #hero-left { 
     width: 559px;
     flex-shrink: 0;
-    margin-right: auto;
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
 }
 
 #hero h1 {
@@ -23,6 +27,7 @@
     line-height: 1.1;
     margin: 0;
     letter-spacing: -0.025em;
+    margin-top: -8px;
 }
 
 #hero p { 
@@ -82,6 +87,9 @@
 
 #hero-right {
     flex-shrink: 0;
+    order: -1;
+    display: flex;
+    align-items: flex-start;
 }
 
 #hero-card {
@@ -91,18 +99,30 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #60a5fa, #3b82f6, #2563eb);
+    background: linear-gradient(135deg, #e5e7eb, #d1d5db, #9ca3af);
+    border: 1px solid #d1d5db;
     border-radius: 30px;
     padding: 6px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 }
 
 #hero-card::before {
     content: '';
     position: absolute;
     inset: 12px;
-    background: linear-gradient(135deg, #fed7aa, #fdba74);
+    background: linear-gradient(135deg, #ffffff, #f9fafb, rgba(255, 255, 255, 0.8));
     border-radius: 24px;
     z-index: 1;
+}
+
+#hero-card::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.3));
+    border-radius: 24px;
+    z-index: 3;
+    pointer-events: none;
 }
 
 #hero-image {
@@ -119,8 +139,9 @@
 /* Large Desktop */
 @media (max-width: 1200px) {
     #hero { 
-        padding: 0 12px 0 24px; 
+        padding: 0 24px 0 12px; 
         gap: 48px;
+        padding-top: 60px;
     }
     #hero-left { width: 520px; }
 }
@@ -128,8 +149,9 @@
 /* Desktop */
 @media (max-width: 1080px) {
     #hero { 
-        padding: 0 8px 0 16px; 
+        padding: 0 16px 0 8px; 
         gap: 40px;
+        padding-top: 50px;
     }
     #hero-left { width: 480px; }
     #hero-card { width: 300px; height: 365px; }
@@ -138,8 +160,9 @@
 /* Tablet Landscape */
 @media (max-width: 1008px) {
     #hero { 
-        padding: 0 8px 0 12px; 
+        padding: 0 12px 0 8px; 
         gap: 32px;
+        padding-top: 40px;
     }
     #hero-left { width: 420px; }
     #hero-card { width: 280px; height: 340px; }
@@ -149,8 +172,9 @@
 /* Tablet Portrait */
 @media (max-width: 873px) {
     #hero { 
-        padding: 0 8px 0 12px; 
+        padding: 0 12px 0 8px; 
         gap: 24px;
+        padding-top: 32px;
     }
     #hero-left { width: 360px; }
     #hero-card { width: 260px; height: 315px; }
@@ -162,7 +186,7 @@
 /* Large Phone Landscape */
 @media (max-width: 747px) {
     #hero { 
-        padding: 0 8px 0 12px; 
+        padding: 0 12px 0 8px; 
         gap: 20px;
     }
     #hero-left { width: 320px; }

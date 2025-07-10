@@ -8,6 +8,7 @@ type Props = {
       id: number;
       text: string;
       icon: string;
+      type?: string;
     }>;
   };
 };
@@ -50,16 +51,21 @@ export default function Hero({ data }: Props) {
           {/* Right Content - Profile Image */}
           <div className="flex-shrink-0 lg:self-start lg:mr-16">
             <div className="relative w-64 h-64 lg:w-80 lg:h-80">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600 rounded-3xl"></div>
-              <div className="absolute inset-3 bg-gradient-to-br from-orange-100 to-orange-200 rounded-2xl flex items-center justify-center overflow-hidden">
-                <Image
-                  src="/ethan_animated.jpeg"
-                  alt={`${data.name} - Profile Picture`}
-                  width={320}
-                  height={320}
-                  className="w-full h-full object-cover rounded-2xl"
-                  priority
-                />
+              {/* Light grey border with fade effect */}
+              <div className="absolute inset-0 bg-gradient-to-br from-gray-200 via-gray-100 to-gray-50 rounded-3xl border border-gray-300 shadow-lg"></div>
+              <div className="absolute inset-3 bg-gradient-to-br from-white via-gray-50 to-transparent rounded-2xl flex items-center justify-center overflow-hidden">
+                <div className="relative w-full h-full">
+                  {/* Fade overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white/40 rounded-2xl z-10"></div>
+                  <Image
+                    src="/ethan_animated.jpeg"
+                    alt={`${data.name} - Profile Picture`}
+                    width={320}
+                    height={320}
+                    className="w-full h-full object-cover rounded-2xl"
+                    priority
+                  />
+                </div>
               </div>
             </div>
           </div>

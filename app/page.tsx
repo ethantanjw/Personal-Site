@@ -21,12 +21,14 @@ const HERO_DATA = {
     {
       id: 0,
       text: "Contact and Links",
-      type: "contact"
+      type: "contact",
+      icon: "+"
     },
     {
       id: 1,
       text: "More About Me",
-      type: "about"
+      type: "about",
+      icon: "+"
     }
   ]
 }

@@ -22,6 +22,18 @@ export default function Hero({ data }: Props) {
 
   return (
     <div id="hero">
+      <div id="hero-right">
+        <div id="hero-card">
+          <Image
+            id="hero-image"
+            src="/ethan_animated.jpeg"
+            alt={`${data.name} - Profile Picture`}
+            width={319}
+            height={387}
+            priority
+          />
+        </div>
+      </div>
       <div id="hero-left">
         <h1>
           Hello,
@@ -46,18 +58,6 @@ export default function Hero({ data }: Props) {
               <span className="button-plus">+</span>
             </button>
           ))}
-        </div>
-      </div>
-      <div id="hero-right">
-        <div id="hero-card">
-          <Image
-            id="hero-image"
-            src="/ethan_animated.jpeg"
-            alt={`${data.name} - Profile Picture`}
-            width={319}
-            height={387}
-            priority
-          />
         </div>
       </div>
     </div>
