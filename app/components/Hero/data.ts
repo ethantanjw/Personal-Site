@@ -13,19 +13,19 @@ Currently, I am a Software Development Engineer Intern at Amazon.com. My interes
     {
       id: 1,
       text: "Email: ethantanjw2@gmail.com",
-      url: "mailto:ethan@example.com",
+      url: "mailto:ethantanjw2@gmail.com",
       icon: "/contact_links/email.svg"
     },
     {
       id: 2,
-      text: "LinkedIn: linkedin.com/in/ethantan",
-      url: "https://linkedin.com/in/ethantan",
+      text: "LinkedIn: linkedin.com/in/ethantanjw",
+      url: "https://linkedin.com/in/ethantanjw",
       icon: "/contact_links/linkedin.svg"
     },
     {
       id: 3,
-      text: "GitHub: github.com/ethantan",
-      url: "https://github.com/ethantan",
+      text: "GitHub: github.com/ethantanjw",
+      url: "https://github.com/ethantanjw",
       icon: "/contact_links/github.svg"
     },
     {
