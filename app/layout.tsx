@@ -15,6 +15,10 @@ export const metadata: Metadata = {
     template: '%s | Ethan Tan',
   },
   description: 'Ethan Tan Personal Site',
+  icons: {
+    icon: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
   openGraph: {
     title: 'Ethan Tan Personal Site',
     description: 'Ethan Tan Personal Site',

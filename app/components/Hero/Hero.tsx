@@ -59,10 +59,10 @@ export default function Hero({ data }: Props) {
         </div>
       </div>
       <div id="hero-left">
-            <h1>
+            <h1> Hello! <br />
                 <Typewriter
                     words={[
-                        "Hey! I'm Ethan",
+                        "I'm Ethan",
                     ]}
                     loop={Infinity}
                     cursor
