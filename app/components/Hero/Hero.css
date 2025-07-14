@@ -56,8 +56,8 @@
     justify-content: center;
     gap: 12px;
     padding: 16px 32px;
-    background: #f3f4f6;
-    border: none;
+    background: #e9ebef;
+    border: 2px solid #4b5563;
     border-radius: 9999px;
     transition: all 0.3s ease;
     cursor: pointer;
@@ -67,7 +67,7 @@
 }
 
 .hero-button:hover {
-    background: #e5e7eb;
+    background: #e9ebef;
     transform: scale(1.05);
 }
 
@@ -99,7 +99,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #e5e7eb, #d1d5db, #9ca3af);
+    background: #e9ebef;
     border: 1px solid #d1d5db;
     border-radius: 30px;
     padding: 6px;
@@ -218,12 +218,13 @@
     }
 
     #hero-card {
-        width: min(350px, 90vw);
+        width: min(320px, 85vw);
         height: 280px;
     }   
 
     #hero-image {
-        object-position: 50% 20%;
+        object-position: 50% 30%;
+        object-fit: cover;
     }
 
     #hero h1 { 
@@ -257,8 +258,8 @@
     }
 
     #hero-card {
-        width: min(320px, 85vw);
-        height: 260px;
+        width: min(300px, 85vw);
+        height: 250px;
     }
 
     #hero h1 { 
@@ -283,4 +284,78 @@
         max-width: 280px;
         min-width: auto;
     }
+}
+
+/* Contact Dropdown Styles */
+.hero-button-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.contact-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 12px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    min-width: 280px;
+    overflow: hidden;
+    animation: dropdownSlide 0.3s ease-out;
+}
+
+@keyframes dropdownSlide {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.contact-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 24px;
+    text-decoration: none;
+    color: #374151;
+    font-weight: 500;
+    font-size: 1.05rem;
+    transition: all 0.2s ease;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.contact-link:last-child {
+    border-bottom: none;
+}
+
+.contact-link:hover {
+    background-color: #f9fafb;
+    color: #111827;
+    transform: translateX(4px);
+}
+
+.contact-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+/* Close dropdown when clicking outside */
+.contact-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 20px;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 8px solid white;
 }
