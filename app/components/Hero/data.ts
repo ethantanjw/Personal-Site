@@ -1,7 +1,7 @@
 export const HERO_DATA = {
   name: "Ethan",
-  brief: `I'm a senior at Carnegie Mellon University studying Computer Science and Information Systems.
-Currently, I am a Software Development Engineer Intern at Amazon.com. My interests include building scalable backend systems and AI/ML applications.`,
+  brief: `I'm a senior at Carnegie Mellon University studying Computer Science.
+Previously, I was a Software Development Engineer Intern at Amazon.com. My interests include building scalable backend systems and AI/ML applications.`,
   heroButtons: [
     {
       id: 0,
