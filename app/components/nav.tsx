@@ -1,156 +1,83 @@
-"use client"
+'use client'
 
-import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import QuickLinks from './QuickLinks'
 
-const navItems = {
-  '#top': {
-    name: 'home',
-  },
-  // '#about': {
-  //   name: 'about',
-  // },
-  '#experience': {
-    name: 'experience',
-  },
-}
+const sections = [
+  { id: 'about', label: 'About', icon: (
+    <>
+      <path fill="#ffbd90" d="M8 1h4v1h2v6h-2v1H8V8H6V2h2Z" />
+      <path fill="#80b9df" d="M6 11h8v1h2v2h2v5H2v-5h2v-2h2Z" />
+    </>
+  ) },
+  { id: 'experience', label: 'Experience', icon: (
+    <>
+      <path d="M6 6V2h8v4" fill="none" strokeWidth="2" />
+      <path d="M1 6h18v12H1z" fill="#e19456" />
+      <path d="M1 11h18" /><path d="M9 10h2v3H9z" fill="#ffe398" />
+    </>
+  ) },
+  { id: 'projects', label: 'Projects', icon: (
+    <>
+      <path fill="#f6b94d" d="M1 3h7v2h10v12H1Z" />
+      <path fill="#ffda7e" d="M3 8h16l-2 9H1Z" />
+    </>
+  ) },
+  { id: 'education', label: 'Education', icon: (
+    <>
+      <path d="M5 9v6l5 2 5-2V9Z" fill="#9183d4" />
+      <path d="m1 8 9-5 9 5-9 4Z" fill="#b8a4f9" />
+      <path d="M18 9v6" /><path d="M17 14h2v3h-2z" fill="#ffce77"/>
+    </>
+  ) },
+]
 
-export function Navbar() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
+const links = sections.map(({id, label, icon}) => ({
+  id, label, icon, href: id === 'about' ? '/about' : '/#' + id,
+}))
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen)
-  }
+export function Navbar({ aboutPage = false }: { aboutPage?: boolean }) {
+  const [active, setActive] = useState(aboutPage ? 'about' : 'experience')
 
-  const handleNavClick = (path: string) => {
-    if (path === '#top') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      const element = document.querySelector(path) as HTMLElement;
-      if (element) {
-        const rect = element.getBoundingClientRect();
-        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-        const elementPosition = rect.top + scrollTop;
-        
-        // Use different offset for mobile vs desktop
-        const isMobile = window.innerWidth < 768;
-        const offset = isMobile ? 140 : 100; // Larger offset for mobile
-        const offsetPosition = elementPosition - offset;
-        
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
+  useEffect(() => {
+    if (aboutPage) return
+    const items = Array.from(document.querySelectorAll('main > section[id]'))
+    function update() {
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+      const target = items.find(item => '#' + item.id === window.location.hash)
+      let current = items[0]
+      for (const item of items) {
+        if (item.getBoundingClientRect().top <= 120) current = item
       }
+      if (atBottom) {
+        current = target && target.getBoundingClientRect().top >= 0 ? target : items[items.length - 1]
+      }
+      setActive(current.id)
     }
-    setIsMenuOpen(false) // Close menu after navigation
-  }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('hashchange', update)
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('hashchange', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [aboutPage])
 
   return (
-    <aside className="sticky top-0 z-50 mb-4 tracking-tight">
-      <div className="max-w-xl mx-auto px-4">
-        {/* Mobile Header */}
-        <div className="md:hidden flex items-center justify-between py-4">
-          <h2 className="text-2xl font-bold text-gray-900 tracking-tight">
-            Ethan Tan
-          </h2>
-          
-          {/* Hamburger Button */}
-          <button
-            onClick={toggleMenu}
-            className="p-2 rounded-md hover:bg-gray-100 transition-colors"
-            aria-label="Toggle menu"
-          >
-            <div className="w-6 h-6 flex flex-col justify-center items-center">
-              <span className={`block w-5 h-0.5 bg-gray-900 transform transition-all duration-300 ${isMenuOpen ? 'rotate-45 translate-y-1' : '-translate-y-1'}`}></span>
-              <span className={`block w-5 h-0.5 bg-gray-900 transition-all duration-300 ${isMenuOpen ? 'opacity-0' : 'opacity-100'}`}></span>
-              <span className={`block w-5 h-0.5 bg-gray-900 transform transition-all duration-300 ${isMenuOpen ? '-rotate-45 -translate-y-1' : 'translate-y-1'}`}></span>
-            </div>
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        <div className={`md:hidden transition-all duration-300 ease-in-out overflow-hidden ${isMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
-          <nav className="pb-4">
-            {Object.entries(navItems).map(([path, { name }]) => (
-              <button
-                key={path}
-                onClick={() => handleNavClick(path)}
-                className="block w-full text-left px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-colors font-medium"
-              >
-                {name}
-              </button>
-            ))}
-          </nav>
-        </div>
-        
-        {/* Desktop Navigation */}
-        <nav
-          className="hidden md:flex flex-row items-center justify-center py-4"
-          id="nav"
-        >
-          <div className="flex flex-row space-x-2 bg-gray-200/90 backdrop-blur-sm rounded-full px-2 py-2 border border-gray-300/50 shadow-sm">
-            {Object.entries(navItems).map(([path, { name }]) => {
-              const isAnchor = path.startsWith('#');
-              
-              if (isAnchor) {
-                return (
-                  <a
-                    key={path}
-                    href={path}
-                    className="relative group"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      if (path === '#top') {
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      } else {
-                        const element = document.querySelector(path) as HTMLElement;
-                        if (element) {
-                          const rect = element.getBoundingClientRect();
-                          const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                          const elementPosition = rect.top + scrollTop;
-                          
-                          // Use different offset for mobile vs desktop
-                          const isMobile = window.innerWidth < 768;
-                          const offset = isMobile ? 140 : 100; // Larger offset for mobile
-                          const offsetPosition = elementPosition - offset;
-                          
-                          window.scrollTo({
-                            top: offsetPosition,
-                            behavior: 'smooth'
-                          });
-                        }
-                      }
-                    }}
-                  >
-                    <div className="px-6 py-3 rounded-full bg-white hover:bg-gray-50 hover:shadow-md transition-all duration-300 ease-in-out transform hover:scale-105 border border-gray-200/30">
-                      <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900 transition-colors">
-                        {name}
-                      </span>
-                    </div>
-                  </a>
-                );
-              }
-              
-              return (
-                <Link
-                  key={path}
-                  href={path}
-                  className="relative group"
-                >
-                  <div className="px-6 py-3 rounded-full bg-white hover:bg-gray-50 hover:shadow-md transition-all duration-300 ease-in-out transform hover:scale-105 border border-gray-200/30">
-                    <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900 transition-colors">
-                      {name}
-                    </span>
-                  </div>
-                  {/* Circular glow effect */}
-                  <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-400 to-purple-400 opacity-0 group-hover:opacity-10 transition-opacity duration-300 blur-sm"></div>
-                </Link>
-              )
-            })}
-          </div>
-        </nav>
-      </div>
+    <aside className="rail">
+      <nav aria-label="Main">
+        {links.map(({id, label, icon, href}) => (
+          <a href={href} key={id} aria-current={active === id ? (aboutPage ? 'page' : 'location') : undefined}>
+            <svg viewBox="0 0 20 20" width="22" height="22" stroke="#452940" strokeWidth="1.35" aria-hidden="true">
+              {icon}
+            </svg>
+            {label}
+          </a>
+        ))}
+      </nav>
+      <QuickLinks sections={links} />
     </aside>
   )
 }

@@ -3,84 +3,32 @@
 import { useEffect, useState } from 'react'
 
 export function ThemeToggle() {
-  const [isDark, setIsDark] = useState(false)
-  const [mounted, setMounted] = useState(false)
-
+  const [night, setNight] = useState(false)
   useEffect(() => {
-    setMounted(true)
-    
-    // Check if there's a saved theme preference
-    const savedTheme = localStorage.getItem('theme')
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    
-    // Determine initial theme
-    const shouldBeDark = savedTheme === 'dark' || (!savedTheme && prefersDark)
-    
-    setIsDark(shouldBeDark)
-    
-    // Apply the theme to the document
-    if (shouldBeDark) {
-      document.documentElement.classList.add('dark')
-    } else {
-      document.documentElement.classList.remove('dark')
-    }
+    setNight(document.documentElement.dataset.theme === 'dark')
   }, [])
 
-  const toggleTheme = () => {
-    const newIsDark = !isDark
-    setIsDark(newIsDark)
-    
-    if (newIsDark) {
-      document.documentElement.classList.add('dark')
-      localStorage.setItem('theme', 'dark')
-    } else {
-      document.documentElement.classList.remove('dark')
-      localStorage.setItem('theme', 'light')
+  function toggle() {
+    const theme = night ? 'light' : 'dark'
+    document.documentElement.dataset.theme = theme
+    setNight(!night)
+    try {
+      localStorage.setItem('theme', theme)
+    } catch {
+      // The switch works even if browser storage is disabled.
     }
-  }
-
-  // Prevent hydration mismatch
-  if (!mounted) {
-    return (
-      <div className="w-10 h-10">
-        {/* Placeholder to prevent layout shift */}
-      </div>
-    )
   }
 
   return (
-    <button
-      onClick={toggleTheme}
-      className="relative group p-2 rounded-full bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 hover:from-gray-200 hover:to-gray-300 dark:hover:from-gray-700 dark:hover:to-gray-600 transition-all duration-300 ease-in-out transform hover:scale-105 shadow-md hover:shadow-lg"
-      aria-label="Toggle theme"
-    >
-      {isDark ? (
-        // Sun icon for light mode
-        <svg
-          className="w-5 h-5 text-yellow-500"
-          fill="currentColor"
-          viewBox="0 0 20 20"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            fillRule="evenodd"
-            d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
-            clipRule="evenodd"
-          />
-        </svg>
-      ) : (
-        // Moon icon for dark mode
-        <svg
-          className="w-5 h-5 text-slate-700 dark:text-slate-300"
-          fill="currentColor"
-          viewBox="0 0 20 20"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path d="M17.293 13.293A8 8 0 716.707 2.707a8.001 8.001 0 1010.586 10.586z" />
-        </svg>
-      )}
-      {/* Tube glow effect */}
-      <div className="absolute inset-0 rounded-full bg-gradient-to-r from-yellow-400 to-orange-400 opacity-0 group-hover:opacity-20 transition-opacity duration-300 blur-sm"></div>
+    <button className="theme-switch" onClick={toggle} aria-label={night ? 'Switch to light mode' : 'Switch to dark mode'}>
+      <svg width="19" height="19" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+        {night ? (
+          <path d="M8 0h2v3H8zm0 15h2v3H8zM0 8h3v2H0zm15 0h3v2h-3zM2 2h2v2H2zm12 0h2v2h-2zM2 14h2v2H2zm12 0h2v2h-2zM7 4h4v1h2v2h1v4h-1v2h-2v1H7v-1H5v-2H4V7h1V5h2Z" />
+        ) : (
+          <path d="M7 1h3v2H8v5h2v2h2v1h3V9h2v3h-1v2h-2v2h-3v1H6v-1H4v-2H2v-2H1V7h1V5h2V3h3ZM14 0h1v2h2v1h-2v2h-1V3h-2V2h2Z" />
+        )}
+      </svg>
+      <span>{night ? 'Day' : 'Night'} mode</span>
     </button>
   )
 }

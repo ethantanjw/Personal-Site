@@ -1,18 +1,21 @@
-import React from 'react';
-import './Section.css';
+import type { ReactNode } from 'react'
+import './Section.css'
 
 type Props = {
-  id?: string;
-  className?: string;
-  children: React.ReactNode;
-};
+  id: string
+  title: string
+  aside?: ReactNode
+  children: ReactNode
+}
 
-export default function Section({ id, className = '', children }: Props) {
+export default function Section({ id, title, aside, children }: Props) {
   return (
-    <section id={id} className={`section ${className}`}>
-      <div className="section-container">
-        {children}
+    <section id={id} className="section" aria-labelledby={id + '-title'}>
+      <div className="section-heading">
+        <h2 id={id + '-title'}>{title}</h2>
+        {aside}
       </div>
+      {children}
     </section>
-  );
+  )
 }

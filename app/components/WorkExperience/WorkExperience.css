@@ -1,187 +1,43 @@
-.work-experience {
-  width: 100%;
-}
-
-.work-experience-title {
-  margin-bottom: 32px;
-  font-size: 2rem;
-  font-weight: bold;
-  color: #111827;
-  line-height: 1.2;
-}
-
-.work-experience-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.work-experience-item {
+.jobs li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 5px 20px;
   position: relative;
-  overflow: hidden;
-  border-radius: 16px;
-  background-color: #f4f4f5;
-  padding: 24px;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  text-decoration: none;
-  display: block;
 }
-
-.work-experience-item:hover {
-  background-color: #e4e4e7;
-  transform: translateY(-2px);
+.jobs li + li { margin-top: 36px; }
+.jobs li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  border-left: 2px dashed var(--line);
+  left: 25px;
+  top: 61px;
+  bottom: -26px;
 }
-
-.work-experience-content {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
+.jobs .logo {
+  grid-row: 1 / 3;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 1px solid #e9deda;
+  border-radius: 12px;
 }
-
-.work-experience-header {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
+.job-title { display: flex; justify-content: space-between; align-items: center; gap: 5px 15px; }
+.job-title h3 span { font: 16px Arial, sans-serif; color: var(--muted); }
+.job-info { grid-column: 2; }
+.job-info h4 { font-size: 17px; font-weight: 550; letter-spacing: -.02em; }
+.job-info h4 span { color: var(--muted); font-weight: 420; }
+.job-info h4 span::before { content: '·'; margin: 0 .35em 0 .12em; }
+.job-info p { font-size: 16px; line-height: 1.65; margin-top: 8px; }
+@media (max-width: 1150px) {
+  .job-info h4 span { display: block; font-size: 15px; }
+  .job-info h4 span::before { display: none; }
 }
-
-.work-experience-icon {
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  border-radius: 8px;
-  overflow: hidden;
-  background-color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.company-icon {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 4px;
-}
-
-.work-experience-info {
-  flex: 1;
-}
-
-.work-experience-job-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #111827;
-  margin: 0 0 4px 0;
-}
-
-.work-experience-company {
-  font-size: 1rem;
-  font-weight: 500;
-  color: #4b5563;
-  margin: 0;
-}
-
-.work-experience-description {
-  font-size: 1rem;
-  color: #6b7280;
-  margin: 8px 0 0 0;
-  line-height: 1.5;
-}
-
-.work-experience-technologies {
-  font-size: 0.875rem;
-  color: #6b7280;
-  margin: 6px 0 0 0;
-  line-height: 1.4;
-}
-
-.technologies-label {
-  font-weight: 600;
-  color: #6b7280;
-}
-
-.work-experience-learn-more {
-  margin-top: 12px;
-}
-
-.learn-more-link {
-  font-size: 0.875rem;
-  color: #3b82f6;
-  font-weight: 500;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.learn-more-link:hover {
-  color: #1d4ed8;
-  text-decoration: underline;
-}
-
-/* Responsive breakpoints */
-/* iPad 11" Landscape */
-@media (max-width: 1080px) {
-  .work-experience-title {
-    font-size: 1.875rem;
-  }
-}
-
-/* iPad 13" Portrait */
-@media (max-width: 1008px) {
-  .work-experience-title {
-    font-size: 1.75rem;
-  }
-  
-  .work-experience-item {
-    padding: 20px;
-  }
-}
-
-/* iPad 11" Portrait */
-@media (max-width: 873px) {
-  .work-experience-content {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-  
-  .work-experience-dates {
-    text-align: right;
-    align-self: center;
-  }
-}
-
-/* iPad Mini Portrait */
-@media (max-width: 747px) {
-  .work-experience-title {
-    font-size: 1.625rem;
-  }
-}
-
-/* iPhone Plus */
-@media (max-width: 666px) {
-  .work-experience-content {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-  
-  .work-experience-dates {
-    text-align: left;
-    align-self: flex-start;
-  }
-}
-
-/* iPhone */
-@media (max-width: 424px) {
-  .work-experience-item {
-    padding: 16px;
-  }
-  
-  .work-experience-title {
-    font-size: 1.5rem;
-    margin-bottom: 24px;
-  }
+@media (max-width: 600px) {
+  .jobs li { grid-template-columns: 48px 1fr; gap: 14px; }
+  .jobs li:not(:last-child)::before { display: none; }
+  .jobs .logo { grid-row: 1; width: 48px; height: 48px; }
+  .job-title { display: block; }
+  .job-info { grid-column: 1 / -1; }
 }

@@ -1,58 +1,25 @@
-.section {
-  padding: 48px 16px 48px 32px;
-  margin-bottom: 60px;
+.section { padding-bottom: clamp(45px, 4.6vw, 68px); }
+.section + .section {
+  --heading-gap: clamp(42px, 4.4vw, 64px);
+  border-top: 1px solid var(--line);
+  padding-top: var(--heading-gap);
+  scroll-margin-top: calc(-1 * var(--heading-gap));
 }
-
-.section-container {
-  max-width: 1200px;
-  margin: 0;
-  margin-left: 0;
+.section-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 25px; }
+.section h2 { font-size: clamp(30px, 2.7vw, 38px); line-height: 1.22; font-weight: 640; letter-spacing: -.05em; }
+.section h3 { font-size: 22px; font-weight: 615; line-height: 1.3; letter-spacing: -.033em; }
+.section p { color: var(--body); }
+.dates { font: 13px/1.6 var(--mono); color: var(--muted); white-space: nowrap; }
+.school { display: grid; grid-template-columns: 92px 1fr auto; align-items: center; gap: 26px; }
+.school p { margin-top: 5px; font-size: 16px; }
+@media (max-width: 1020px) {
+  .section h3 { font-size: 20px; }
+  .school { grid-template-columns: 76px 1fr; gap: 6px 21px; }
+  .cmu-logo { grid-row: 1 / 3; width: 76px; height: auto; }
+  .school .dates { grid-column: 2; }
 }
-
-/* Responsive breakpoints */
-/* iPad 11" Landscape */
-@media (max-width: 1080px) {
-  .section {
-    padding: 40px 12px 40px 24px;
-  }
-}
-
-/* iPad 13" Portrait */
-@media (max-width: 1008px) {
-  .section {
-    padding: 36px 8px 36px 16px;
-  }
-}
-
-/* iPad 11" Portrait */
-@media (max-width: 873px) {
-  .section {
-    padding: 32px 8px 32px 12px;
-  }
-}
-
-/* iPad Mini Portrait */
-@media (max-width: 747px) {
-  .section {
-    padding: 28px 8px 28px 12px;
-  }
-}
-
-/* iPhone Plus */
-@media (max-width: 666px) {
-  .section {
-    padding: 24px 16px;
-    margin-bottom: 40px;
-  }
-  
-  .section-container {
-    margin: 0 auto;
-  }
-}
-
-/* iPhone */
-@media (max-width: 424px) {
-  .section {
-    padding: 20px 12px;
-  }
+@media (max-width: 560px) {
+  .section-heading { margin-bottom: 20px; }
+  .school p { font-size: 15px; }
+  .dates { font-size: 12px; }
 }

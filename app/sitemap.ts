@@ -1,10 +1,5 @@
-export const baseUrl = 'https://localhost:3000'
+import { baseUrl } from './site'
 
-export default async function sitemap() {
-  let routes = ['/', '/#experience'].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date().toISOString().split('T')[0],
-  }))
-
-  return [...routes]
+export default function sitemap() {
+  return ['/', '/about'].map(path => ({ url: new URL(path, baseUrl).href }))
 }
