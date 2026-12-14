@@ -13,7 +13,7 @@ export const WORK_EXPERIENCE = [
     team: 'Fulfilment by Amazon',
     dates: 'May – Aug 2025',
     icon: '/companies/amazon.svg',
-    description: 'I built a distributed service for Amazon sellers. I used AWS Step Functions to coordinate parallel workflows and DynamoDB locks to keep concurrent requests from interfering with one another.',
+    description: 'I built a warehouse data service using AWS Step Functions and DynamoDB.',
     link: 'https://sell.amazon.com/fulfillment-by-amazon',
   },
 ]

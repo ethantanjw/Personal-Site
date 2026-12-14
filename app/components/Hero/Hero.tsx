@@ -35,9 +35,10 @@ export default function Hero() {
           <Name />
           <p className="headline">Software Engineer</p>
           <p className="intro">
-            I build tools to evaluate Gemini’s safety. I studied AI at Carnegie Mellon,
-            and I’m interested in how language models make decisions and how distributed
-            systems can help us study them. <a href="/about">Learn more <span aria-hidden="true">→</span></a>
+            I’m a software engineer and recent graduate from Carnegie Mellon with a bachelor’s
+            degree in Artificial Intelligence. Currently working on building tools for ML safety
+            evaluations at Google. Lately, I’ve been interested in inference optimization,
+            distributed systems, and mechanistic interpretability. <a href="/about">Learn more <span aria-hidden="true">→</span></a>
           </p>
           <div className="contact">
             <a className="mail" href={`mailto:${HERO_DATA.email}`}>
